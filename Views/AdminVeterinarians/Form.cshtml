@@ -1,0 +1,81 @@
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model VeterinarianForm
+@{
+    var action = Model.Id.HasValue ? "Edit" : "Create";
+    ViewData["Title"] = Model.Id.HasValue ? "Hekimi düzenle" : "Hekim ekle";
+}
+<partial name="_ManagementNav" />
+<div class="page-heading">
+    <h1>@ViewData["Title"]</h1>
+</div>
+<form asp-action="@action" asp-route-id="@Model.Id" method="post" class="surface veterinarian-form" id="veterinarian-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    <section aria-labelledby="profile-title">
+        <h2 id="profile-title">Hekim bilgileri</h2>
+        <div class="mb-3">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" maxlength="100" pattern=".*\S.*" required />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div>
+            <label asp-for="Input.SpecialtyNames" class="form-label"></label>
+            <textarea asp-for="Input.SpecialtyNames" class="form-control" rows="3" maxlength="600"
+                      aria-describedby="specialty-help"></textarea>
+            <p class="form-text mb-0" id="specialty-help">Her uzmanlık alanını ayrı bir satıra yazın.</p>
+            <span asp-validation-for="Input.SpecialtyNames" class="text-danger"></span>
+        </div>
+    </section>
+    <fieldset>
+        <legend class="h5">Sunduğu hizmetler</legend>
+        @if (Model.Services.Count == 0)
+        {
+            <p class="mb-0">Hizmet kataloğu boş. <a asp-controller="AdminServices" asp-action="Index">Hizmetleri aç</a>.</p>
+        }
+        else
+        {
+            <div class="veterinarian-services">
+                @foreach (var service in Model.Services)
+                {
+                    <label class="form-check">
+                        <input type="checkbox" name="Input.ServiceIds" value="@service.Id" class="form-check-input"
+                               checked="@Model.Input.ServiceIds.Contains(service.Id)" />
+                        <span class="form-check-label">@service.Ad</span>
+                    </label>
+                }
+            </div>
+        }
+        <span asp-validation-for="Input.ServiceIds" class="text-danger"></span>
+    </fieldset>
+    <section aria-labelledby="schedule-title" id="veterinarian-schedule">
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+                <h2 id="schedule-title">Haftalık müsaitlik</h2>
+                <p class="mb-0">Aynı güne birden fazla aralık ekleyebilirsin. Randevular kliniğin açık olduğu saatlerde gösterilir.</p>
+            </div>
+            <button type="button" class="btn btn-outline-primary" data-add-hour>Saat aralığı ekle</button>
+        </div>
+        <div data-hour-rows>
+            @for (var index = 0; index < Model.Input.Hours.Count; index++)
+            {
+                var fields = new ViewDataDictionary(ViewData);
+                fields.TemplateInfo.HtmlFieldPrefix = $"Input.Hours[{index}]";
+                <partial name="_WorkingHour" model="Model.Input.Hours[index]" view-data="fields" />
+            }
+        </div>
+        <p class="veterinarian-empty muted mb-0" data-no-hours hidden="@(Model.Input.Hours.Count > 0)">Henüz müsaitlik saati eklenmedi.</p>
+        <template data-hour-template>
+            @{
+                var templateFields = new ViewDataDictionary(ViewData);
+                templateFields.TemplateInfo.HtmlFieldPrefix = "Input.Hours[__index__]";
+            }
+            <partial name="_WorkingHour" model="new VeterinarianHourInput()" view-data="templateFields" />
+        </template>
+    </section>
+    <div class="d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary" type="submit">Kaydet</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </div>
+</form>
+@section Scripts {
+    <script src="~/js/veterinarian-hours.js" asp-append-version="true" defer></script>
+}

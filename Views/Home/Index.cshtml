@@ -1,0 +1,186 @@
+@model ClinicHomeViewModel
+@{
+    ViewData["Title"] = "Klinik hizmetleri ve randevu";
+    ViewData["ClinicHome"] = true;
+    var culture = System.Globalization.CultureInfo.CurrentCulture;
+}
+<section class="home-hero" aria-labelledby="welcome-title">
+    <img class="home-hero-image" src="~/images/karatas-muayene.jpg" asp-append-version="true"
+         width="1402" height="1122" fetchpriority="high"
+         alt="Muayene sırasında başı okşanan, uzanmış bir köpek" />
+    <div class="home-shell home-hero-inner">
+        <div class="home-hero-copy">
+            <h1 id="welcome-title">
+                <span>Dostunuz için</span>
+                <span>veteriner</span>
+                <span>bakımı</span>
+            </h1>
+            <p>Muayene, aşı ve bakım için size uygun saati bulun.</p>
+            <a class="home-action home-hero-action" href="#randevu">Uygun saatleri gör<span class="home-chevron" aria-hidden="true"></span></a>
+        </div>
+    </div>
+</section>
+
+<section class="home-booking" id="randevu" aria-labelledby="booking-title">
+    <div class="home-shell">
+        <h2 id="booking-title">Uygun randevu saatleri</h2>
+        @if (Model.Message is { } message)
+        {
+            <p class="booking-feedback" role="status">@message</p>
+        }
+        <form class="booking-search" asp-action="Index" asp-fragment="randevu" method="get">
+            <input type="hidden" name="ara" value="true" />
+            <div class="booking-field">
+                <label asp-for="Search.ServiceId"></label>
+                <select asp-for="Search.ServiceId" class="form-select" required>
+                    <option value="">Hizmet seçin</option>
+                    @foreach (var service in Model.Services)
+                    {
+                        <option value="@service.Id">@service.Ad</option>
+                    }
+                </select>
+                <span asp-validation-for="Search.ServiceId" class="text-danger"></span>
+            </div>
+            <div class="booking-field">
+                <label asp-for="Search.Date"></label>
+                <input asp-for="Search.Date" class="form-control" min="@Model.Today.ToString("yyyy-MM-dd")" required />
+                <span asp-validation-for="Search.Date" class="text-danger"></span>
+            </div>
+            <div class="booking-field">
+                <label asp-for="Search.VeterinarianId"></label>
+                <select asp-for="Search.VeterinarianId" class="form-select">
+                    <option value="">Tüm hekimler</option>
+                    @foreach (var veterinarian in Model.Veterinarians)
+                    {
+                        <option value="@veterinarian.Id">@veterinarian.Name</option>
+                    }
+                </select>
+                <span asp-validation-for="Search.VeterinarianId" class="text-danger"></span>
+            </div>
+            <button class="home-action" type="submit">Uygun saatleri göster</button>
+        </form>
+
+        @if (Model.Availability is { } availability)
+        {
+            if (availability.Hekimler.Count == 0)
+            {
+                <div class="booking-feedback" role="status">
+                    <strong>@availability.Tarih.ToString("d MMMM dddd", culture)</strong>
+                    @if (Model.Search.VeterinarianId.HasValue)
+                    {
+                        <p>Bu seçim için uygun saat yok. Başka bir tarih seçin veya tüm hekimlerin saatlerine bakın.</p>
+                    }
+                    else
+                    {
+                        <p>Bu tarihte uygun saat yok. Başka bir tarih seçerek tekrar deneyin.</p>
+                    }
+                </div>
+            }
+            else
+            {
+                <form asp-controller="Appointments" asp-action="New" method="get" class="booking-results" id="available-slots">
+                    <input type="hidden" name="ServiceId" value="@availability.Hizmet.Id" />
+                    <input type="hidden" name="Date" value="@availability.Tarih.ToString("yyyy-MM-dd")" />
+                    <div class="slot-table">
+                        <div class="slot-table-heading">
+                            <h3 id="results-date">@availability.Tarih.ToString("d MMMM dddd", culture)</h3>
+                            <p>Randevu için bir saat seçin.</p>
+                        </div>
+                        <table role="table" aria-labelledby="results-date">
+                            <thead role="rowgroup">
+                                <tr role="row">
+                                    <th scope="col" role="columnheader">Veteriner</th>
+                                    <th scope="col" role="columnheader">Uygun saatler</th>
+                                </tr>
+                            </thead>
+                            <tbody role="rowgroup">
+                                @foreach (var doctor in availability.Hekimler)
+                                {
+                                    <tr role="row">
+                                        <th scope="row" role="rowheader">@doctor.Hekim</th>
+                                        <td role="cell">
+                                            <div class="slot-options">
+                                                @foreach (var slot in doctor.Saatler)
+                                                {
+                                                    var time = slot.ToString("HH:mm");
+                                                    var key = $"{doctor.HekimId}-{time}";
+                                                    var id = $"saat-{doctor.HekimId}-{slot:HHmm}";
+                                                    <input type="radio" class="visually-hidden slot-radio" name="Slot" id="@id" value="@key"
+                                                           data-selection="@($"{doctor.Hekim} · {availability.Tarih:d MMMM} · {time}")" required />
+                                                    <label for="@id" class="slot-button">
+                                                        <span class="visually-hidden">@doctor.Hekim, </span>@time
+                                                    </label>
+                                                }
+                                            </div>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="booking-summary">
+                        <div>
+                            <h3>@availability.Hizmet.Ad</h3>
+                            <p data-booking-selection aria-live="polite">Bir saat seçin.</p>
+                            <p>@availability.Hizmet.SureDakika dk · @availability.Hizmet.Ucret.ToString("N2") TL</p>
+                        </div>
+                        @if (User.Identity?.IsAuthenticated != true || User.IsInRole(Roles.Member))
+                        {
+                            <button type="submit" class="home-action">
+                                @(User.Identity?.IsAuthenticated == true ? "Randevuya devam et" : "Giriş yap ve devam et")
+                            </button>
+                        }
+                        else
+                        {
+                            <p>Randevu isteği üye hesabıyla gönderilir.</p>
+                        }
+                    </div>
+                </form>
+            }
+        }
+    </div>
+</section>
+
+<section class="home-information">
+    <div class="home-shell clinic-information">
+        <div id="hizmetler">
+            <h2>Klinik hizmetleri</h2>
+            @if (Model.Services.Count == 0)
+            {
+                <p>Klinik kataloğunda henüz hizmet yok.</p>
+            }
+            @foreach (var service in Model.Services)
+            {
+                <article class="home-service">
+                    <div>
+                        <h3>@service.Ad</h3>
+                        <p>@service.Aciklama</p>
+                    </div>
+                    <div class="home-service-details">
+                        <strong>@service.Ucret.ToString("N2") TL</strong>
+                        <span>@service.SureDakika dk</span>
+                    </div>
+                </article>
+            }
+        </div>
+        <aside class="home-hours" id="calisma-saatleri" aria-labelledby="hours-title">
+            <h2 id="hours-title">Çalışma saatleri</h2>
+            <dl>
+                @foreach (var day in ClinicHoursInput.Week)
+                {
+                    var hours = Model.Hours.SingleOrDefault(item => item.Day == day);
+                    <div>
+                        <dt>@culture.DateTimeFormat.GetDayName(day)</dt>
+                        <dd>@(hours is null ? "Kapalı" : $"{hours.OpensAt:HH:mm} – {hours.ClosesAt:HH:mm}")</dd>
+                    </div>
+                }
+            </dl>
+        </aside>
+    </div>
+</section>
+@section Scripts {
+    @if (Model.Availability?.Hekimler.Count > 0)
+    {
+        <script src="~/js/availability.js" asp-append-version="true" defer></script>
+    }
+}

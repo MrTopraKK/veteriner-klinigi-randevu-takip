@@ -1,0 +1,15 @@
+@model ClinicServiceInput
+@{
+    ViewData["Title"] = "Hizmeti düzenle";
+}
+<div class="surface form-panel form-panel-wide">
+    <h1>Hizmeti düzenle</h1>
+    <form asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post">
+        <partial name="_ServiceFields" model="Model" />
+        <button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

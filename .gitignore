@@ -1,0 +1,14 @@
+bin/
+obj/
+.tools/
+.vs/
+App_Data/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.user
+.env
+appsettings.Local.json
+/.impeccable/build/
+/.impeccable/live/

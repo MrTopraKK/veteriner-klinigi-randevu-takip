@@ -1,0 +1,184 @@
+:root {
+    color-scheme: light;
+    --ink: #172c29;
+    --muted: #526763;
+    --accent: #116653;
+    --accent-dark: #0b4c3e;
+    --border: #d6e4de;
+    --background: #f4f8f5;
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--background);
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-dark);
+    --bs-link-color-rgb: 17, 102, 83;
+    --bs-link-hover-color-rgb: 11, 76, 62;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.container { max-width: 1110px; }
+
+.skip-link {
+    position: absolute;
+    z-index: 10;
+    padding: .75rem;
+    background: white;
+}
+
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+}
+
+.site-nav, .nav-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+}
+
+.site-nav {
+    justify-content: space-between;
+    min-height: 4.5rem;
+    padding-block: .65rem;
+}
+
+.brand {
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.nav-actions .btn-link { text-decoration: none; }
+.page-content { padding-top: clamp(2rem, 6vw, 5rem); padding-bottom: 3rem; }
+.page-heading { margin-bottom: 1.7rem; }
+
+h1 {
+    font-size: clamp(1.9rem, 4.8vw, 3.4rem);
+    letter-spacing: -.045em;
+    font-weight: 730;
+}
+
+h2 { font-size: 1.2rem; font-weight: 650; letter-spacing: -.015em; }
+p, .muted, .form-text { color: var(--muted); }
+.page-heading p { margin-bottom: 0; }
+
+.clinic-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(16rem, .45fr);
+    align-items: start;
+    gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.surface {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: .9rem;
+}
+
+.service-list { display: grid; gap: .75rem; }
+.service-card { display: flex; align-items: start; justify-content: space-between; gap: 1rem; padding: 1.35rem; }
+.service-card h2 { overflow-wrap: anywhere; }
+.service-card p { margin-bottom: .8rem; overflow-wrap: anywhere; }
+.service-duration { color: var(--accent-dark); font-size: .88rem; font-weight: 600; }
+.service-price { flex-shrink: 0; white-space: nowrap; font-weight: 650; font-variant-numeric: tabular-nums; }
+.service-price span { font-size: .82rem; color: var(--muted); }
+.empty-state { padding: 1.35rem; }
+.clinic-hours { background: #e7f2eb; padding: 1.45rem; }
+.clinic-hours h2 { margin-bottom: 1rem; }
+.clinic-hours dl { margin-bottom: 0; }
+
+.clinic-hours dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: .58rem;
+    border-bottom: 1px solid #cbded2;
+}
+
+.clinic-hours dl div:last-child { border: 0; padding-bottom: 0; }
+.clinic-hours dt { font-weight: 600; }
+.clinic-hours dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.management-heading { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; }
+.management-table { margin: 0; --bs-table-bg: transparent; }
+.management-table th, .management-table td { padding: .85rem 1rem; vertical-align: middle; }
+.management-table tbody tr:last-child > * { border-bottom: 0; }
+
+.form-panel {
+    max-width: 29rem;
+    margin: 0 auto;
+    padding: clamp(1.25rem, 4vw, 2rem);
+}
+
+.form-panel-wide { max-width: 40rem; }
+.form-panel h1 { font-size: clamp(1.75rem, 4vw, 2.5rem); margin-bottom: 1.45rem; }
+.form-control { --bs-body-bg: white; border-color: #a9bfb5; }
+.form-label { font-weight: 600; }
+.form-footer { margin: 1.5rem 0 0; }
+.field-validation-error { display: block; margin-top: .3rem; }
+.validation-summary-valid { display: none; }
+
+.management-nav { --bs-nav-pills-link-active-bg: var(--accent); }
+
+.veterinarian-form {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 52rem;
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.veterinarian-form > :is(section, fieldset) { padding-bottom: 1.35rem; border-bottom: 1px solid var(--border); }
+.veterinarian-form .h5 { font-size: 1.2rem; font-weight: 650; }
+.veterinarian-services { display: flex; flex-wrap: wrap; gap: .4rem 1.25rem; }
+
+.veterinarian-hour {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)) auto;
+    align-items: start;
+    gap: .75rem;
+    margin-bottom: .65rem;
+    padding: .75rem;
+    border: 1px solid var(--border);
+    border-radius: .65rem;
+}
+
+.veterinarian-hour > div { min-width: 0; }
+.veterinarian-hour .form-label { display: block; margin: 0; }
+.veterinarian-hour :is(.form-control, .form-select) { margin-top: .35rem; }
+.veterinarian-hour .veterinarian-remove { margin-top: 1.95rem; }
+
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent);
+    --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+}
+
+@media (max-width: 767.98px) {
+    .clinic-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 575.98px) {
+    .veterinarian-hour { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .veterinarian-hour > div:first-of-type { grid-column: 1 / -1; }
+    .veterinarian-hour .veterinarian-remove { justify-self: start; margin-top: 0; }
+}
+
+@media (max-width: 400px) {
+    .service-card { flex-direction: column; gap: .65rem; }
+}

@@ -1,0 +1,103 @@
+@model AppointmentEditPage
+@{
+    ViewData["Title"] = "Randevuyu düzenle";
+    var appointment = Model.Appointment;
+}
+<div class="page-heading management-heading">
+    <div>
+        <h1>Randevuyu düzenle</h1>
+        <p class="mb-0">@appointment.Pet.Name · @appointment.ServiceName · @appointment.Veterinarian.Name</p>
+        <p class="small">@appointment.Date.ToString("d MMMM yyyy") · @appointment.StartsAt.ToString("HH:mm")</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-action="Details" asp-route-id="@appointment.Id">Randevuya dön</a>
+</div>
+<div class="row g-3">
+    <div class="col-lg-5">
+        <section class="surface p-3 p-sm-4">
+            <h2 class="h5">Hizmet ve tarih</h2>
+            <form asp-action="Edit" asp-route-id="@appointment.Id" method="get">
+                <input type="hidden" name="ara" value="true" />
+                <div class="mb-3">
+                    <label asp-for="Search.ServiceId" class="form-label"></label>
+                    <select asp-for="Search.ServiceId" class="form-select" required>
+                        <option value="">Hizmet seçin</option>
+                        @foreach (var service in Model.Services)
+                        {
+                            <option value="@service.Id">@service.Ad</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Search.ServiceId" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Search.Date" class="form-label"></label>
+                    <input asp-for="Search.Date" type="date" min="@Model.Today.ToString("yyyy-MM-dd")"
+                           class="form-control" required />
+                    <span asp-validation-for="Search.Date" class="text-danger"></span>
+                </div>
+                <button class="btn btn-outline-primary" type="submit">Uygun saatleri göster</button>
+            </form>
+        </section>
+    </div>
+    <div class="col-lg-7">
+        @if (Model.Availability is { } available)
+        {
+            <section class="surface p-3 p-sm-4">
+                <h2 class="h5">@available.Tarih.ToString("d MMMM yyyy") için uygun saatler</h2>
+                @if (available.Hekimler.Count == 0)
+                {
+                    <p class="mb-0">Bu tarihte uygun saat yok. Başka bir tarih veya hizmet seçin.</p>
+                    <span asp-validation-for="Input.Selection.Slot" class="text-danger" role="alert"></span>
+                }
+                else if (Model.Pets.Count == 0)
+                {
+                    <p class="mb-0">Randevuyu düzenlemek için aktif bir evcil hayvan kaydınız olmalı.</p>
+                }
+                else
+                {
+                    <p>@available.Hizmet.Ad · @available.Hizmet.SureDakika dk · @available.Hizmet.Ucret.ToString("N2") TL</p>
+                    <form asp-action="SaveEdit" asp-route-id="@appointment.Id" method="post">
+                        <input asp-for="Input.Status" type="hidden" />
+                        <input asp-for="Input.Selection.ServiceId" type="hidden" />
+                        <input asp-for="Input.Selection.Date" type="hidden" asp-format="{0:yyyy-MM-dd}" />
+                        <div class="mb-3">
+                            <label asp-for="Input.PetId" class="form-label">Evcil hayvan</label>
+                            <select asp-for="Input.PetId" class="form-select" required>
+                                <option value="">Evcil hayvan seçin</option>
+                                @foreach (var pet in Model.Pets)
+                                {
+                                    <option value="@pet.Id">@pet.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="Input.PetId" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label asp-for="Input.Selection.Slot" class="form-label">Hekim ve saat</label>
+                            <select asp-for="Input.Selection.Slot" class="form-select" required>
+                                <option value="">Hekim ve saat seçin</option>
+                                @foreach (var veterinarian in available.Hekimler)
+                                {
+                                    <optgroup label="@veterinarian.Hekim">
+                                        @foreach (var time in veterinarian.Saatler)
+                                        {
+                                            <option value="@FormattableString.Invariant($"{veterinarian.HekimId}-{time:HH:mm}")">@veterinarian.Hekim · @time.ToString("HH:mm")</option>
+                                        }
+                                    </optgroup>
+                                }
+                            </select>
+                            <span asp-validation-for="Input.Selection.Slot" class="text-danger" role="alert"></span>
+                        </div>
+                        @if (appointment.Status == AppointmentStatus.Approved)
+                        {
+                            <p class="form-text">Randevuyu değiştirirseniz yeniden onay bekler.</p>
+                        }
+                        <button class="btn btn-primary" type="submit">Değişiklikleri kaydet</button>
+                    </form>
+                }
+            </section>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

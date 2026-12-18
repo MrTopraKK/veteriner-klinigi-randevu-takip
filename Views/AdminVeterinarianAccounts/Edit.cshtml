@@ -1,0 +1,45 @@
+@model VeterinarianAccountPage
+@{
+    ViewData["Title"] = "Hekim hesabı";
+}
+<partial name="_ManagementNav" />
+<div class="page-heading">
+    <h1>Hekim hesabı</h1>
+    <p>@Model.VeterinarianName</p>
+</div>
+@if (TempData["Status"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+<section class="surface form-panel form-panel-wide" aria-label="Hesap bağlantısı">
+    @if (Model.LinkedEmail is string email)
+    {
+        <dl>
+            <dt>Bağlı hesap</dt>
+            <dd class="text-break">@email</dd>
+        </dl>
+    }
+    <form asp-action="Link" asp-route-id="@Model.VeterinarianId" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+        <div class="mb-3">
+            <label asp-for="Input.Email" class="form-label">Hesabın e-posta adresi</label>
+            <input asp-for="Input.Email" class="form-control" type="email" maxlength="256" aria-describedby="account-help" />
+            <div id="account-help" class="form-text">
+                Hekimin kayıt olurken kullandığı e-posta adresini girin. Bağladığınız hesap hekim paneline erişebilir.
+            </div>
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+        <button class="btn btn-primary" type="submit">Hesabı bağla</button>
+        <a class="btn btn-link" asp-controller="AdminVeterinarians" asp-action="Index">Hekim listesine dön</a>
+    </form>
+    @if (Model.LinkedEmail is not null)
+    {
+        <form class="mt-3" asp-action="Unlink" asp-route-id="@Model.VeterinarianId" method="post">
+            <button class="btn btn-outline-danger" type="submit">Bağlantıyı kaldır</button>
+        </form>
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

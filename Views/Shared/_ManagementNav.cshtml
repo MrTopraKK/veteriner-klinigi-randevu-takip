@@ -1,0 +1,20 @@
+@{
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    var services = controller == "AdminServices";
+    var hours = controller == "AdminClinicHours";
+    var veterinarians = controller == "AdminVeterinarians";
+    var appointments = controller == "AdminAppointments";
+    var vaccinations = controller == "AdminVaccinations";
+}
+<nav class="nav nav-pills management-nav gap-2 mb-4" aria-label="Yönetim bölümleri">
+    <a class="nav-link @(services ? "active" : null)" aria-current="@(services ? "page" : null)"
+       asp-controller="AdminServices" asp-action="Index">Hizmetler</a>
+    <a class="nav-link @(hours ? "active" : null)" aria-current="@(hours ? "page" : null)"
+       asp-controller="AdminClinicHours" asp-action="Index">Çalışma saatleri</a>
+    <a class="nav-link @(veterinarians ? "active" : null)" aria-current="@(veterinarians ? "page" : null)"
+       asp-controller="AdminVeterinarians" asp-action="Index">Hekimler</a>
+    <a class="nav-link @(appointments ? "active" : null)" aria-current="@(appointments ? "page" : null)"
+       asp-controller="AdminAppointments" asp-action="Index">Randevular</a>
+    <a class="nav-link @(vaccinations ? "active" : null)" aria-current="@(vaccinations ? "page" : null)"
+       asp-controller="AdminVaccinations" asp-action="Index">Aşı kayıtları</a>
+</nav>

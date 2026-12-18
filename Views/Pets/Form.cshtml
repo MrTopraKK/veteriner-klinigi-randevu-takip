@@ -1,0 +1,19 @@
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@model PetForm
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Hayvanı düzenle" : "Hayvan ekle";
+    var action = Model.Id.HasValue ? "Edit" : "Create";
+    var petFields = new ViewDataDictionary(ViewData) { ["PetToday"] = Model.Today };
+    petFields.TemplateInfo.HtmlFieldPrefix = "Pet";
+}
+<section class="surface form-panel form-panel-wide">
+    <h1>@ViewData["Title"]</h1>
+    <form asp-action="@action" asp-route-id="@Model.Id" method="post">
+        <partial name="_PetFields" model="Model.Pet" view-data="petFields" />
+        <button class="btn btn-primary" type="submit">Kaydet</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</section>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

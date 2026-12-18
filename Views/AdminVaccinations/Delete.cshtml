@@ -1,0 +1,14 @@
+@model VaccinationDeletion
+@{
+    ViewData["Title"] = "Aşı kaydını sil";
+}
+<partial name="_ManagementNav" />
+<section class="surface form-panel">
+    <h1>Aşı kaydını sil</h1>
+    <p><strong>@Model.Pet.Name</strong> için <strong>@Model.Record.GivenOn.ToString("d MMMM yyyy")</strong> tarihli
+        <strong>@Model.Record.Name</strong> kaydını silmek istediğinizi onaylayın.</p>
+    <form asp-action="Delete" asp-route-petId="@Model.Pet.Id" asp-route-id="@Model.Record.Id" method="post">
+        <button class="btn btn-danger" type="submit">Aşı kaydını sil</button>
+        <a class="btn btn-link" asp-action="Details" asp-route-petId="@Model.Pet.Id">Vazgeç</a>
+    </form>
+</section>

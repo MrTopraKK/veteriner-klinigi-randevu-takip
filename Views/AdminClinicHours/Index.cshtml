@@ -1,0 +1,46 @@
+@model ClinicHoursInput
+@{
+    ViewData["Title"] = "Klinik çalışma saatleri";
+    var calendar = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat;
+}
+<partial name="_ManagementNav" />
+<div class="page-heading">
+    <h1>Klinik çalışma saatleri</h1>
+    <p>Ziyaretçiler randevu aradığında klinik saatleriyle hekim müsaitliğinin kesiştiği saatleri görür.</p>
+</div>
+@if (TempData["Status"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+<form class="surface p-3 p-sm-4" asp-action="Save" method="post" id="clinic-hours">
+    <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+    @for (var i = 0; i < ClinicHoursInput.Week.Count; i++)
+    {
+        <fieldset class="border-bottom pb-3 mb-3" data-clinic-day>
+            <legend class="h6 mb-2">@calendar.GetDayName(ClinicHoursInput.Week[i])</legend>
+            <div class="row gx-3 gy-2 align-items-start">
+                <div class="col-6 col-sm-auto">
+                    <label asp-for="Days[i].OpensAt" class="form-label small mb-1">Açılış</label>
+                    <input asp-for="Days[i].OpensAt" type="time" class="form-control" />
+                    <span asp-validation-for="Days[i].OpensAt" class="small text-danger d-block"></span>
+                </div>
+                <div class="col-6 col-sm-auto">
+                    <label asp-for="Days[i].ClosesAt" class="form-label small mb-1">Kapanış</label>
+                    <input asp-for="Days[i].ClosesAt" type="time" class="form-control" />
+                    <span asp-validation-for="Days[i].ClosesAt" class="small text-danger d-block"></span>
+                </div>
+                <div class="col-12 col-sm-auto align-self-sm-center">
+                    <div class="form-check">
+                        <input asp-for="Days[i].Closed" class="form-check-input" />
+                        <label asp-for="Days[i].Closed" class="form-check-label">Kapalı</label>
+                    </div>
+                </div>
+            </div>
+        </fieldset>
+    }
+    <button class="btn btn-primary" type="submit">Çalışma saatlerini kaydet</button>
+</form>
+
+@section Scripts {
+    <script src="~/js/clinic-hours.js" asp-append-version="true" defer></script>
+}

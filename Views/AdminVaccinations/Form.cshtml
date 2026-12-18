@@ -1,0 +1,34 @@
+@model VaccinationForm
+@{
+    ViewData["Title"] = Model.Id.HasValue ? "Aşı kaydını düzenle" : "Aşı kaydı ekle";
+    var action = Model.Id.HasValue ? "Edit" : "Create";
+}
+<partial name="_ManagementNav" />
+<section class="surface form-panel form-panel-wide">
+    <h1 class="mb-2">@ViewData["Title"]</h1>
+    <p>@Model.Pet.Name</p>
+    <form asp-action="@action" asp-route-petId="@Model.Pet.Id" asp-route-id="@Model.Id" method="post" id="vaccination-form">
+        <div class="mb-3">
+            <label asp-for="Input.Name" class="form-label"></label>
+            <input asp-for="Input.Name" class="form-control" maxlength="@Vaccination.MaxNameLength" pattern=".*\S.*" required />
+            <span asp-validation-for="Input.Name" class="text-danger"></span>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-sm-6">
+                <label asp-for="Input.GivenOn" class="form-label"></label>
+                <input asp-for="Input.GivenOn" class="form-control" max="@Model.Today.ToString("yyyy-MM-dd")" required data-given-date />
+                <span asp-validation-for="Input.GivenOn" class="text-danger"></span>
+            </div>
+            <div class="col-sm-6">
+                <label asp-for="Input.NextDoseOn" class="form-label"></label>
+                <input asp-for="Input.NextDoseOn" class="form-control" data-next-dose />
+                <span asp-validation-for="Input.NextDoseOn" class="text-danger"></span>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Kaydet</button>
+        <a class="btn btn-link" asp-action="Details" asp-route-petId="@Model.Pet.Id">Vazgeç</a>
+    </form>
+</section>
+@section Scripts {
+    <script src="~/js/vaccination-form.js" asp-append-version="true" defer></script>
+}

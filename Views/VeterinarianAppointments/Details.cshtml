@@ -1,0 +1,70 @@
+@model VeterinarianAppointmentPage
+@{
+    ViewData["Title"] = "Randevu ayrıntıları";
+    var appointment = Model.Appointment;
+}
+<div class="page-heading management-heading">
+    <div>
+        <h1>@appointment.Pet.Name</h1>
+        <p>@appointment.ServiceName</p>
+    </div>
+    <a class="btn btn-outline-primary" asp-action="Index">Hekim paneline dön</a>
+</div>
+@if (TempData["Status"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+@if (TempData["Notice"] is string notice)
+{
+    <div class="alert alert-warning" role="status">@notice</div>
+}
+<section class="surface form-panel form-panel-wide">
+    <h2 class="h4">Randevu bilgileri</h2>
+    <dl class="row mb-3">
+        <dt class="col-sm-4">Durum</dt>
+        <dd class="col-sm-8"><partial name="_AppointmentStatus" model="appointment.Status" /></dd>
+        <dt class="col-sm-4">Hayvan sahibi</dt>
+        <dd class="col-sm-8 text-break">@appointment.Pet.Owner.Email</dd>
+        <dt class="col-sm-4">Tür ve ırk</dt>
+        <dd class="col-sm-8">@appointment.Pet.Species · @appointment.Pet.Breed</dd>
+        <dt class="col-sm-4">Tarih ve saat</dt>
+        <dd class="col-sm-8">
+            @appointment.Date.ToString("d MMMM yyyy") · @appointment.StartsAt.ToString("HH:mm") – @appointment.EndsAt.ToString("HH:mm")
+        </dd>
+    </dl>
+    @if (appointment.Status == AppointmentStatus.Pending)
+    {
+        <div class="d-flex flex-wrap gap-2">
+            <form asp-action="Approve" asp-route-id="@appointment.Id" method="post">
+                <button class="btn btn-primary" type="submit">Onayla</button>
+            </form>
+            <form asp-action="Reject" asp-route-id="@appointment.Id" method="post">
+                <button class="btn btn-outline-danger" type="submit">Reddet</button>
+            </form>
+        </div>
+    }
+    else if (appointment.Status == AppointmentStatus.Approved)
+    {
+        <form asp-action="Complete" asp-route-id="@appointment.Id" method="post">
+            <button class="btn btn-primary" type="submit">Randevuyu tamamla</button>
+        </form>
+    }
+</section>
+@if (appointment.Status == AppointmentStatus.Completed)
+{
+    <section class="surface form-panel form-panel-wide mt-3">
+        <h2 class="h4">Muayene notu</h2>
+        <form asp-action="SaveNote" asp-route-id="@appointment.Id" method="post">
+            <div class="mb-3">
+                <label asp-for="Note.Content" class="visually-hidden">Muayene notu</label>
+                <textarea asp-for="Note.Content" class="form-control" rows="6" maxlength="@ExaminationNote.MaxContentLength"></textarea>
+                <span asp-validation-for="Note.Content" class="text-danger"></span>
+            </div>
+            <button class="btn btn-primary" type="submit">Notu kaydet</button>
+        </form>
+    </section>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,4 @@
+@model BookingPage
+<input type="hidden" name="Selection.ServiceId" value="@Model.Selection.ServiceId" />
+<input type="hidden" name="Selection.Date" value="@Model.Selection.Date.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture)" />
+<input type="hidden" name="Selection.Slot" value="@Model.Selection.Slot" />

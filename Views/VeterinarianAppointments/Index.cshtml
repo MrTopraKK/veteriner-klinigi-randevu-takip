@@ -1,0 +1,46 @@
+@model VeterinarianAppointmentsPage
+@{
+    ViewData["Title"] = "Hekim paneli";
+}
+<div class="page-heading">
+    <h1>Hekim paneli</h1>
+    <p>@Model.VeterinarianName · Size atanan randevular</p>
+</div>
+@if (Model.Appointments.Count == 0)
+{
+    <p class="surface empty-state">Henüz size atanmış bir randevu yok.</p>
+}
+else
+{
+    <div class="surface table-responsive">
+        <table class="table management-table">
+            <thead>
+                <tr>
+                    <th scope="col">Evcil hayvan</th>
+                    <th scope="col">Hizmet</th>
+                    <th scope="col">Tarih ve saat</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col" class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var appointment in Model.Appointments)
+                {
+                    <tr>
+                        <th scope="row">@appointment.Pet.Name</th>
+                        <td>@appointment.ServiceName</td>
+                        <td class="text-nowrap">
+                            @appointment.Date.ToString("d MMMM yyyy")
+                            <span class="d-block small">@appointment.StartsAt.ToString("HH:mm") – @appointment.EndsAt.ToString("HH:mm")</span>
+                        </td>
+                        <td><partial name="_AppointmentStatus" model="appointment.Status" /></td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@appointment.Id"
+                               aria-label="@appointment.Pet.Name için @appointment.StartsAt.ToString("HH:mm") randevusunun ayrıntıları">Ayrıntılar</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

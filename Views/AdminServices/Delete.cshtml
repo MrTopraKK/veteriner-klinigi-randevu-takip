@@ -1,0 +1,12 @@
+@model ClinicServiceDto
+@{
+    ViewData["Title"] = "Hizmeti sil";
+}
+<div class="surface form-panel">
+    <h1>Hizmeti sil</h1>
+    <p><strong>@Model.Ad</strong> hizmetini katalogdan silmek istediğinizi onaylayın.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger" type="submit">Hizmeti sil</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</div>

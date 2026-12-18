@@ -1,0 +1,51 @@
+@model PetListPage
+@{
+    ViewData["Title"] = Model.Archived ? "Arşivlenen hayvanlar" : "Hayvanlarım";
+}
+<div class="page-heading management-heading">
+    <h1>@ViewData["Title"]</h1>
+    @if (!Model.Archived)
+    {
+        <a class="btn btn-primary" asp-action="Create">Hayvan ekle</a>
+    }
+</div>
+<nav class="nav nav-pills management-nav gap-2 mb-4" aria-label="Hayvan kayıtları">
+    <a class="nav-link @(!Model.Archived ? "active" : null)" aria-current="@(!Model.Archived ? "page" : null)"
+       asp-action="Index">Aktif kayıtlar</a>
+    <a class="nav-link @(Model.Archived ? "active" : null)" aria-current="@(Model.Archived ? "page" : null)"
+       asp-action="Index" asp-route-arsiv="true">Arşiv</a>
+</nav>
+@if (TempData["Status"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+@if (Model.Pets.Count == 0)
+{
+    <p class="surface empty-state">@(Model.Archived ? "Arşivde hayvan kaydı yok." : "Henüz aktif hayvan kaydınız yok.")</p>
+}
+else
+{
+    <div class="surface table-responsive">
+        <table class="table management-table">
+            <thead><tr><th scope="col">Ad</th><th scope="col">Tür ve ırk</th><th scope="col" class="text-end">İşlemler</th></tr></thead>
+            <tbody>
+                @foreach (var pet in Model.Pets)
+                {
+                    <tr>
+                        <th scope="row">@pet.Name</th>
+                        <td>@pet.Species · @pet.Breed</td>
+                        <td class="text-end">
+                            <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@pet.Id"
+                               aria-label="@pet.Name için hayvan bilgileri ve aşı kayıtları">Ayrıntılar</a>
+                            @if (!pet.IsArchived)
+                            {
+                                <a class="btn btn-sm btn-link" asp-action="Edit" asp-route-id="@pet.Id"
+                                   aria-label="@pet.Name kaydını düzenle">Düzenle</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

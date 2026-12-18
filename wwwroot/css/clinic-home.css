@@ -1,0 +1,279 @@
+@font-face {
+    font-family: "Tai Heritage Pro";
+    src: url("../fonts/tai-heritage-pro-400-latin-ext.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Tai Heritage Pro";
+    src: url("../fonts/tai-heritage-pro-400-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+@font-face {
+    font-family: "Tai Heritage Pro";
+    src: url("../fonts/tai-heritage-pro-700-latin-ext.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Tai Heritage Pro";
+    src: url("../fonts/tai-heritage-pro-700-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+.clinic-home {
+    --petrol: #0d3935;
+    --deep-petrol: #0b322f;
+    --sand: #f0ddca;
+    --sand-trim: #ddc5a7;
+    --cream: #f7ecdf;
+    --apricot: #f8a459;
+    --apricot-hover: #ffd1a7;
+    --home-ink: #142522;
+    --home-muted: #504436;
+    --display: "Tai Heritage Pro", Georgia, serif;
+    --page-gutter: clamp(1.2rem, 5.15vw, 5.5rem);
+    background: var(--sand);
+    color: var(--home-ink);
+}
+
+.home-shell, .clinic-home .site-nav {
+    width: min(calc(100% - 2 * var(--page-gutter)), 1260px);
+    max-width: none;
+    margin-inline: auto;
+}
+
+.clinic-home .site-header {
+    border: 0;
+    background: var(--deep-petrol);
+}
+
+.clinic-home .site-nav {
+    min-height: 4.5rem;
+    padding-inline: 0;
+}
+
+.clinic-home .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .7rem;
+    color: var(--cream);
+    font-family: var(--display);
+    font-size: clamp(1.3rem, 2.6vw, 2.15rem);
+    line-height: 1.05;
+}
+
+.brand-mark {
+    flex: 0 0 auto;
+    width: clamp(1.5rem, 3.3vw, 2.6rem);
+    height: auto;
+    color: var(--apricot);
+}
+
+.clinic-home .nav-actions { gap: clamp(.6rem, 2.6vw, 2.4rem); }
+.clinic-home .nav-actions .btn-link, .clinic-home .nav-actions .btn-outline-primary { color: var(--apricot); }
+.home-nav-link { color: var(--cream); text-decoration: none; }
+.home-nav-link:hover, .home-nav-link:focus-visible { color: var(--apricot-hover); text-decoration: underline; }
+
+.home-hero {
+    position: relative;
+    min-height: clamp(31rem, 52.85vw, 43.5rem);
+    display: grid;
+    align-items: center;
+    isolation: isolate;
+    background: var(--petrol);
+    color: var(--cream);
+}
+
+.home-hero-image {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 65%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 60%;
+    z-index: -2;
+}
+
+.home-hero::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: linear-gradient(90deg, #0d3935 35%, #0d3935e6 41%, #0d39358c 47%, #0d39352b 53%, transparent 58%);
+}
+
+.home-hero-inner { padding-block: clamp(2rem, 5vw, 4.3rem); }
+.home-hero-copy { max-width: 41rem; }
+
+.home-hero h1, .clinic-home h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    letter-spacing: -.036em;
+}
+
+.home-hero h1 {
+    margin: 0 0 1.05rem;
+    color: var(--cream);
+    font-size: clamp(3.5rem, 7.2vw, 6rem);
+    line-height: .93;
+}
+
+.home-hero h1 span { display: block; }
+
+.home-hero p {
+    max-width: clamp(16rem, 33vw, 27rem);
+    margin: 0 0 1.65rem;
+    color: var(--cream);
+    font: 400 clamp(1.2rem, 2.65vw, 2rem)/1.13 var(--display);
+}
+
+.home-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    min-height: 3.1rem;
+    padding: .68rem 1.3rem;
+    border: 1px solid transparent;
+    border-radius: .72rem;
+    background: var(--apricot);
+    color: #13231f;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+}
+
+.home-action:hover { background: var(--apricot-hover); color: #13231f; }
+.home-action:focus-visible, .clinic-home .brand:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.home-hero-action { min-height: 3.9rem; padding-inline: 1.65rem; font: 700 clamp(1.3rem, 2.5vw, 1.92rem)/1.2 var(--display); }
+.home-chevron { width: .53em; height: .53em; border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg); }
+
+.home-booking { padding-block: clamp(2rem, 3.8vw, 3.5rem) clamp(2.75rem, 6vw, 5.5rem); }
+.clinic-home h2 { margin-bottom: 1.3rem; color: var(--home-ink); font-size: clamp(2.05rem, 4.8vw, 3.8rem); line-height: 1; }
+
+.booking-search {
+    display: grid;
+    grid-template-columns: 1.07fr .97fr 1fr auto;
+    align-items: start;
+    gap: .85rem 1rem;
+}
+
+.booking-field { min-width: 0; }
+.booking-field label { display: block; margin-bottom: .48rem; font-size: 1.05rem; font-weight: 700; }
+.booking-field :is(input, select) {
+    min-height: 3.1rem;
+    border-color: #a58f71;
+    border-radius: .68rem;
+    background-color: var(--cream);
+    color: var(--home-ink);
+    font-size: 1.08rem;
+}
+
+.booking-field :is(input, select):focus {
+    border-color: var(--petrol);
+    box-shadow: 0 0 0 .18rem #0d393546;
+}
+
+.booking-search > button { margin-top: 2.05rem; }
+.booking-results, .booking-feedback { margin-top: clamp(1.35rem, 3.3vw, 2.55rem); }
+.booking-feedback { border: 1px solid var(--sand-trim); border-radius: .75rem; padding: 1.1rem 1.4rem; background: var(--cream); }
+.booking-feedback p { margin: .25rem 0 0; }
+.slot-table, .booking-summary {
+    overflow: hidden;
+    border: 1px solid var(--sand-trim);
+    border-radius: .8rem;
+    background: var(--cream);
+}
+
+.slot-table-heading { padding: .85rem 1.55rem; background: var(--sand-trim); }
+.slot-table-heading h3, .booking-summary h3 { margin: 0 0 .15rem; font-size: clamp(1.3rem, 2.6vw, 1.95rem); font-weight: 750; }
+.slot-table-heading p, .booking-summary p { margin: 0; color: var(--home-muted); }
+.slot-table table { width: 100%; }
+.slot-table thead { background: #ebd8bf; }
+.slot-table th, .slot-table td { padding: .72rem 1.55rem; vertical-align: middle; }
+.slot-table th:first-child { width: 40%; }
+.slot-table tbody tr + tr { border-top: 1px solid var(--sand-trim); }
+.slot-table tbody th { font-size: clamp(1rem, 2vw, 1.35rem); }
+.slot-options { display: flex; flex-wrap: wrap; gap: .55rem; }
+.slot-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .28rem;
+    min-width: 4.75rem;
+    min-height: 2.65rem;
+    padding: .32rem .65rem;
+    border: 1px solid var(--petrol);
+    border-radius: .56rem;
+    color: var(--petrol);
+    font-size: 1.06rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+}
+
+.slot-button:hover { background: #dfdfca; }
+.slot-radio:checked + .slot-button { background: var(--petrol); color: var(--cream); }
+.slot-radio:checked + .slot-button::after { content: ""; width: .36rem; height: .64rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg) translateY(-.12rem); }
+.slot-radio:focus-visible + .slot-button { outline: 2px solid var(--petrol); outline-offset: 3px; }
+.booking-summary { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .85rem; margin-top: 1.6rem; padding: 1rem 1.55rem; }
+
+.home-information { padding-block: 2.8rem 4rem; background: var(--cream); border-top: 1px solid var(--sand-trim); }
+.clinic-information { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: start; gap: clamp(1.75rem, 7vw, 6rem); }
+.home-information h2 { font-size: clamp(1.75rem, 3.7vw, 2.8rem); }
+.home-service { display: flex; align-items: start; justify-content: space-between; gap: .75rem; padding: .85rem 0; border-bottom: 1px solid var(--sand-trim); }
+.home-service h3 { font-size: 1.2rem; margin: 0 0 .2rem; }
+.home-service p { margin: 0; color: var(--home-muted); }
+.home-service-details { flex-shrink: 0; display: grid; text-align: right; }
+.home-service-details span { font-size: .9rem; color: var(--home-muted); }
+.home-hours dl { margin: 0; }
+.home-hours dl div { display: flex; justify-content: space-between; gap: .75rem; padding: .45rem 0; border-bottom: 1px solid var(--sand-trim); }
+.home-hours dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 900px) {
+    .booking-search { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+    .clinic-home .site-nav { justify-content: start; gap: .55rem; padding-block: .85rem; }
+    .clinic-home .nav-actions { justify-content: space-between; gap: .35rem; width: 100%; font-size: .87rem; }
+    .clinic-home .nav-actions .btn { font-size: inherit; padding: .32rem; }
+    .home-hero { min-height: 35rem; align-items: start; }
+    .home-hero-image { inset: auto 0 0; width: 100%; height: 59%; object-position: center 62%; }
+    .home-hero::after { background: linear-gradient(180deg, #0d3935 35%, #0d3935 43%, #0d393570 55%, transparent 70%); }
+    .home-hero-inner { padding-block: 1.8rem; }
+    .home-hero h1 { font-size: clamp(2.8rem, 10.4vw, 3.7rem); margin-bottom: .9rem; }
+    .home-hero h1 span { display: inline; }
+    .home-hero p { max-width: 15rem; margin-bottom: 1.15rem; font-size: 1.23rem; }
+    .home-hero-action { min-height: 3rem; padding-inline: 1.05rem; }
+    .booking-search, .clinic-information { grid-template-columns: 1fr; }
+    .booking-search > button { margin-top: .15rem; }
+    .slot-table :is(th, td), .slot-table-heading, .booking-summary { padding-inline: .72rem; }
+    .slot-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+    }
+    .slot-table :is(table, tbody, tr, th, td) { display: block; }
+    .slot-table tbody th:first-child { width: auto; padding-bottom: .3rem; }
+    .slot-table td { padding-top: .3rem; }
+    .slot-button { min-width: 4.05rem; min-height: 2.75rem; font-size: 1rem; }
+    .booking-summary .home-action { width: 100%; }
+}

@@ -1,0 +1,15 @@
+@model ClinicServiceInput
+@{
+    ViewData["Title"] = "Hizmet ekle";
+}
+<div class="surface form-panel form-panel-wide">
+    <h1>Hizmet ekle</h1>
+    <form asp-action="Create" method="post">
+        <partial name="_ServiceFields" model="Model" />
+        <button class="btn btn-primary" type="submit">Hizmeti kaydet</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

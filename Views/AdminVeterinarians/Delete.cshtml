@@ -1,0 +1,21 @@
+@model VeterinarianRemoval
+@{
+    var title = Model.HasAppointments ? "Hekimi arşivle" : "Hekimi sil";
+    ViewData["Title"] = title;
+}
+<partial name="_ManagementNav" />
+<section class="surface form-panel">
+    <h1>@title</h1>
+    @if (Model.HasAppointments)
+    {
+        <p><strong>@Model.Name</strong> yeni randevu aramalarından kaldırılacak. Mevcut randevuları ve muayene notları saklanacak.</p>
+    }
+    else
+    {
+        <p><strong>@Model.Name</strong> adlı hekimin profili, hizmet atamaları ve müsaitlik saatleri silinecek.</p>
+    }
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger" type="submit">@title</button>
+        <a class="btn btn-link" asp-action="Index">Vazgeç</a>
+    </form>
+</section>

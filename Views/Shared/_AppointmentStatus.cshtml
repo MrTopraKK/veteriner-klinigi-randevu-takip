@@ -1,0 +1,13 @@
+@model AppointmentStatus
+@{
+    var (label, style) = Model switch
+    {
+        AppointmentStatus.Pending => ("Bekliyor", "text-bg-warning"),
+        AppointmentStatus.Approved => ("Onaylandı", "text-bg-success"),
+        AppointmentStatus.Rejected => ("Reddedildi", "text-bg-danger"),
+        AppointmentStatus.Cancelled => ("İptal edildi", "text-bg-secondary"),
+        AppointmentStatus.Completed => ("Tamamlandı", "text-bg-secondary"),
+        _ => ("Bilinmiyor", "text-bg-secondary")
+    };
+}
+<span class="badge rounded-pill @style">@label</span>

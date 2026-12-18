@@ -1,0 +1,55 @@
+@model PetDetails
+@{
+    ViewData["Title"] = "Hayvan bilgileri";
+}
+<div class="page-heading management-heading">
+    <h1>@Model.Pet.Name</h1>
+    <a class="btn btn-outline-primary" asp-action="Index" asp-route-arsiv="@Model.Pet.IsArchived">Hayvanlarıma dön</a>
+</div>
+@if (TempData["Status"] is string message)
+{
+    <div class="alert alert-success" role="status">@message</div>
+}
+<section class="surface empty-state mb-4" aria-labelledby="pet-info-title">
+    <h2 id="pet-info-title">Hayvan bilgileri</h2>
+    <dl class="row mb-2">
+        <dt class="col-sm-4">Tür</dt><dd class="col-sm-8">@Model.Pet.Species</dd>
+        <dt class="col-sm-4">Irk</dt><dd class="col-sm-8">@Model.Pet.Breed</dd>
+        <dt class="col-sm-4">Doğum tarihi</dt><dd class="col-sm-8">@Model.Pet.BirthDate.ToString("d MMMM yyyy")</dd>
+        <dt class="col-sm-4">Ağırlık</dt><dd class="col-sm-8">@Model.Pet.WeightKg.ToString("0.###") kg</dd>
+    </dl>
+    @if (Model.Pet.IsArchived)
+    {
+        <span class="badge text-bg-secondary">Arşivde</span>
+    }
+    else
+    {
+        <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@Model.Pet.Id">Bilgileri düzenle</a>
+        <a class="btn btn-link" asp-action="Archive" asp-route-id="@Model.Pet.Id">Arşivle</a>
+    }
+</section>
+<section aria-labelledby="vaccination-title">
+    <h2 id="vaccination-title">Aşı geçmişi</h2>
+    @if (Model.Vaccinations.Count == 0)
+    {
+        <p class="surface empty-state">Henüz aşı kaydı yok.</p>
+    }
+    else
+    {
+        <div class="surface table-responsive">
+            <table class="table management-table">
+                <thead><tr><th scope="col">Aşı</th><th scope="col">Uygulama tarihi</th><th scope="col">Sonraki doz</th></tr></thead>
+                <tbody>
+                    @foreach (var record in Model.Vaccinations)
+                    {
+                        <tr>
+                            <th scope="row">@record.Name</th>
+                            <td>@record.GivenOn.ToString("d MMMM yyyy")</td>
+                            <td>@(record.NextDoseOn?.ToString("d MMMM yyyy") ?? "Belirtilmedi")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

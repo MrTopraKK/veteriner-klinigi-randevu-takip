@@ -1,0 +1,12 @@
+@model Pet
+@{
+    ViewData["Title"] = "Hayvanı arşivle";
+}
+<section class="surface form-panel">
+    <h1>Hayvanı arşivle</h1>
+    <p><strong>@Model.Name</strong> aktif listenizden kaldırılır. Aşı geçmişi arşivde, randevular Randevularım ekranında görünür.</p>
+    <form asp-action="Archive" asp-route-id="@Model.Id" method="post">
+        <button class="btn btn-danger" type="submit">Arşivle</button>
+        <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">Vazgeç</a>
+    </form>
+</section>

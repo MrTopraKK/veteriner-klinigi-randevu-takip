@@ -1,0 +1,35 @@
+@model VeterinarianHourInput
+@{
+    var week = System.Globalization.CultureInfo.CurrentCulture.DateTimeFormat;
+}
+<fieldset class="veterinarian-hour" data-hour-row>
+    <legend class="visually-hidden">Müsaitlik aralığı</legend>
+    <div>
+        <label class="form-label">
+            Gün
+            <select asp-for="Day" class="form-select" data-hour-field="Day" required>
+                <option value="">Gün seçin</option>
+                @foreach (var day in Enum.GetValues<DayOfWeek>().OrderBy(day => ((int)day + 6) % 7))
+                {
+                    <option value="@((int)day)">@week.GetDayName(day)</option>
+                }
+            </select>
+        </label>
+        <span asp-validation-for="Day" class="text-danger" data-hour-error="Day"></span>
+    </div>
+    <div>
+        <label class="form-label">
+            Başlangıç
+            <input asp-for="StartsAt" type="time" step="60" class="form-control" data-hour-field="StartsAt" required />
+        </label>
+        <span asp-validation-for="StartsAt" class="text-danger" data-hour-error="StartsAt"></span>
+    </div>
+    <div>
+        <label class="form-label">
+            Bitiş
+            <input asp-for="EndsAt" type="time" step="60" class="form-control" data-hour-field="EndsAt" required />
+        </label>
+        <span asp-validation-for="EndsAt" class="text-danger" data-hour-error="EndsAt"></span>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-danger veterinarian-remove" data-remove-hour>Kaldır</button>
+</fieldset>

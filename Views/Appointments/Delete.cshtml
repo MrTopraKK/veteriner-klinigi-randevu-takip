@@ -1,0 +1,17 @@
+@model Appointment
+@{
+    var pending = Model.Status == AppointmentStatus.Pending;
+    var action = pending ? "Randevuyu sil" : "Randevuyu iptal et";
+    ViewData["Title"] = action;
+}
+<section class="surface form-panel form-panel-wide">
+    <h1>@action</h1>
+    <p><strong>@Model.Pet.Name</strong> · @Model.ServiceName</p>
+    <p>@Model.Date.ToString("d MMMM yyyy") · @Model.StartsAt.ToString("HH:mm") · @Model.Veterinarian.Name</p>
+    <p>@(pending ? "Bekleyen randevu silinecek ve saat yeniden açılacak." : "Randevu iptal edildi olarak geçmişte görünecek ve saat yeniden açılacak.")</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" class="d-flex flex-wrap gap-2">
+        <input type="hidden" name="expectedStatus" value="@Model.Status" />
+        <button class="btn btn-danger" type="submit">@action</button>
+        <a class="btn btn-link" asp-action="Details" asp-route-id="@Model.Id">Vazgeç</a>
+    </form>
+</section>
