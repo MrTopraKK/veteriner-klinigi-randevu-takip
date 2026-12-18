@@ -71,7 +71,7 @@
                         <div class="booking-calendar-grid" data-calendar-grid>
                             @foreach (var day in ClinicHoursInput.Week)
                             {
-                                <span aria-hidden="true">@culture.DateTimeFormat.GetShortestDayName(day)</span>
+                                <span aria-hidden="true">@culture.DateTimeFormat.GetAbbreviatedDayName(day)</span>
                             }
                         </div>
                     </div>
