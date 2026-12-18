@@ -8,7 +8,7 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="@(isClinicHome ? "#0d3935" : "#f5f8f5")" />
+    <meta name="theme-color" content="#0b322f" />
     <title>@ViewData["Title"] · @clinicName</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
@@ -22,23 +22,20 @@
     <header class="site-header">
         <nav class="container site-nav" aria-label="Ana menü">
             <a class="brand" asp-controller="Home" asp-action="Index">
-                @if (isClinicHome)
-                {
-                    <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <ellipse cx="7" cy="14" rx="3" ry="4" transform="rotate(-27 7 14)" />
-                        <ellipse cx="14" cy="7" rx="3" ry="4.5" transform="rotate(-9 14 7)" />
-                        <ellipse cx="23" cy="7" rx="3" ry="4.5" transform="rotate(10 23 7)" />
-                        <ellipse cx="30" cy="14" rx="3" ry="4" transform="rotate(26 30 14)" />
-                        <path d="M18 31c-3 0-8 2-9-2-1-5 5-10 9-10s10 5 9 10c-1 4-6 2-9 2Z" />
-                    </svg>
-                }
+                <svg class="brand-mark" viewBox="0 0 36 36" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <ellipse cx="7" cy="14" rx="3" ry="4" transform="rotate(-27 7 14)" />
+                    <ellipse cx="14" cy="7" rx="3" ry="4.5" transform="rotate(-9 14 7)" />
+                    <ellipse cx="23" cy="7" rx="3" ry="4.5" transform="rotate(10 23 7)" />
+                    <ellipse cx="30" cy="14" rx="3" ry="4" transform="rotate(26 30 14)" />
+                    <path d="M18 31c-3 0-8 2-9-2-1-5 5-10 9-10s10 5 9 10c-1 4-6 2-9 2Z" />
+                </svg>
                 <span>@clinicName</span>
             </a>
             <div class="nav-actions">
                 @if (isClinicHome)
                 {
-                    <a class="home-nav-link" href="#hizmetler">Hizmetler</a>
-                    <a class="home-nav-link" href="#calisma-saatleri">Çalışma saatleri</a>
+                    <a class="site-nav-link" href="#hizmetler">Hizmetler</a>
+                    <a class="site-nav-link" href="#calisma-saatleri">Çalışma saatleri</a>
                 }
                 @if (User.Identity?.IsAuthenticated == true)
                 {
@@ -48,14 +45,14 @@
                     }
                     @if (User.IsInRole(Roles.Veterinarian))
                     {
-                        <a class="@(isClinicHome ? "home-nav-link" : "btn btn-link")"
+                        <a class="site-nav-link"
                            asp-controller="VeterinarianAppointments" asp-action="Index">Hekim paneli</a>
                     }
                     @if (User.IsInRole(Roles.Member))
                     {
-                        <a class="@(isClinicHome ? "home-nav-link" : "btn btn-link")"
+                        <a class="site-nav-link"
                            asp-controller="Appointments" asp-action="Index">Randevularım</a>
-                        <a class="@(isClinicHome ? "home-nav-link" : "btn btn-link")"
+                        <a class="site-nav-link"
                            asp-controller="Pets" asp-action="Index">Hayvanlarım</a>
                     }
                     <form asp-controller="Account" asp-action="Logout" method="post">

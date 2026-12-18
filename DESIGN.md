@@ -9,8 +9,13 @@ colors:
   cream: "#f7ecdf"
   apricot: "#f8a459"
   apricot-hover: "#ffd1a7"
-  home-ink: "#142522"
-  home-muted: "#504436"
+  ink: "#142522"
+  muted: "#504436"
+  field: "#fff8ef"
+  field-border: "#927655"
+  action-border: "#9e5324"
+  danger: "#8b2525"
+  warning-ink: "#492807"
 typography:
   display:
     fontFamily: "Tai Heritage Pro, Georgia, serif"
@@ -44,7 +49,7 @@ Karşılama alanındaki yatan köpek fotoğrafı ve serif başlık kliniğin yü
 
 ## Colors
 
-Petrol tonları menüye, fotoğraf geçişine ve seçili saate aittir. Kum ve krem tonları arama alanını, sonuçları ve klinik bilgilerini ayırır. Kayısı tonu arama ve devam düğmelerini vurgular.
+Tüm sayfalar koyu petrol yeşili üst menüyü, kum zeminini ve krem yüzeyleri paylaşır. Form alanları daha açık krem, tablo başlıkları kum tonundadır. Petrol yeşili bağlantıları, etkin yönetim bölümlerini ve seçili saatleri vurgular. Kayısı tonu birincil işlemlerde kullanılır. Koyu metin ve açıklama renkleri tüm açık yüzeylerde okunabilirliği destekler.
 
 ## Typography
 
