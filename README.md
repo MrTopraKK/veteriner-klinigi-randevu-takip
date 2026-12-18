@@ -2,7 +2,7 @@
 
 | Öğrenci numarası | Adı soyadı | Ders grubu | GitHub |
 | --- | --- | --- | --- |
-| B231200044 | Ad soyad eklenecek | Ders grubu eklenecek | [GitHub deposu](https://github.com/MrTopraKK/veteriner-klinigi-randevu-takip) |
+| B231200044 | Mustafa Toprak Karataş | Ders grubu eklenecek | [GitHub deposu](https://github.com/MrTopraKK/veteriner-klinigi-randevu-takip) |
 
 Karataş Veteriner Kliniği için geliştirilen web uygulamasında ziyaretçiler boş randevu saatlerini arar, üyeler hayvanları ve randevularını yönetir. Hekimler kendilerine atanan randevuları değerlendirir ve muayene notu girer. Yönetici klinik saatlerini, hizmetleri, hekimleri ve aşı kayıtlarını yönetir. MCP istemcisi aynı servisleri kullanarak uygun saatleri sorgular, üyenin hayvanına ait aşı takvimini getirir ve randevu oluşturur.
 
@@ -266,7 +266,7 @@ Inspector iki araç için boş değer kabul eden alanlara ilişkin şema taşın
 
 ## Teslim için kalanlar
 
-- [ ] README'nin başına ad soyadı ve ders grubunu ekle.
+- [ ] README'nin başına ders grubunu ekle.
 - [x] Herkese açık GitHub deposu oluşturuldu ve bağlantısı README'ye eklendi. İlk commit proje açıklamasını içeren README'yi kapsıyor.
 - [ ] Commit şartını tamamla. Bireysel projede en az 10 farklı günde 10 commit gerekir. İki kişilik ekipte toplam 20 commit ve dengeli katkı gerekir.
 - [ ] SABİS'teki teslim tarihini kontrol et. Öğrenci numarası, ad soyad ve açık GitHub depo adresini bu sırayla üç satıra yazıp tek bir `.txt` dosyası olarak yükle. Yüklenen dosyayı ve bağlantıyı kontrol et.
